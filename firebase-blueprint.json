@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "invitation": {
+      "title": "Invitation",
+      "description": "Main settings and content for the wedding invitation",
+      "type": "object",
+      "properties": {
+        "groomName": { "type": "string" },
+        "groomFullName": { "type": "string" },
+        "groomParents": { "type": "string" },
+        "brideName": { "type": "string" },
+        "brideFullName": { "type": "string" },
+        "brideParents": { "type": "string" },
+        "weddingDate": { "type": "string", "format": "date-time" },
+        "ceremonyTime": { "type": "string" },
+        "ceremonyLocation": { "type": "string" },
+        "ceremonyAddress": { "type": "string" },
+        "ceremonyMapsUrl": { "type": "string" },
+        "receptionTime": { "type": "string" },
+        "receptionLocation": { "type": "string" },
+        "receptionAddress": { "type": "string" },
+        "receptionMapsUrl": { "type": "string" },
+        "musicUrl": { "type": "string" },
+        "quote": { "type": "string" },
+        "giftBankName": { "type": "string" },
+        "giftAccountName": { "type": "string" },
+        "giftAccountNumber": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groomName", "brideName", "weddingDate"]
+    },
+    "guest": {
+      "title": "Guest",
+      "description": "Guest specific information and RSVP status",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "attending": { "type": "boolean" },
+        "guestCount": { "type": "number" },
+        "rsvpAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug"]
+    },
+    "wish": {
+      "title": "Wish",
+      "description": "Wishes and prayers from guests",
+      "type": "object",
+      "properties": {
+        "guestName": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guestName", "message", "createdAt"]
+    },
+    "galleryItem": {
+      "title": "Gallery Item",
+      "description": "Photos and videos for the gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "order": { "type": "number" }
+      },
+      "required": ["url", "type"]
+    },
+    "timelineItem": {
+      "title": "Timeline Item",
+      "description": "Love story milestones",
+      "type": "object",
+      "properties": {
+        "year": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["year", "title", "description"]
+    }
+  },
+  "firestore": {
+    "settings/invitation": {
+      "schema": "invitation",
+      "description": "Singleton for invitation settings"
+    },
+    "guests": {
+      "schema": "guest",
+      "description": "Collection of guests"
+    },
+    "wishes": {
+      "schema": "wish",
+      "description": "Collection of public wishes"
+    },
+    "gallery": {
+      "schema": "galleryItem",
+      "description": "Collection of gallery items"
+    },
+    "loveStory": {
+      "schema": "timelineItem",
+      "description": "Collection of love story milestones"
+    }
+  }
+}
